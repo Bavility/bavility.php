@@ -67,17 +67,16 @@
 Old Projects: <a href="https://web.archive.org/web/20090122053554/http://mu-playlife.oo.lv/index.php#" target=_blank">Mu Online</a>, <a href="https://web.archive.org/web/20090105001249/http://playlife.oo.lv/" target=_blank">CS Clan</a>, <a href="https://web.archive.org/web/20090208101204/http://playlife.oo.lv/" target=_blank">Radio</a>, <a href="https://web.archive.org/web/20160113095419/http://zdorovij.info/" target=_blank">Health</a>, <a href="https://web.archive.org/web/20141029031201/http://onlyonee.com:80/news.php" target=_blank">CS Server</a>,
 </div>
 
-<!-- Снег: 1 декабря — 7 января, потом сам отключается -->
 <script>
 (function () {
   var now = new Date();
-  var month = now.getMonth();          // 0 = январь, 11 = декабрь
+  var month = now.getMonth();          
   var day = now.getDate();
   var snowSeason =
-    (month === 11 && day >= 1) ||      // с 1 декабря
-    (month === 0 && day <= 7);         // до 7 января включительно
+    (month === 11 && day >= 1) ||      
+    (month === 0 && day <= 31);         
 
-  if (!snowSeason) return;             // вне сезона — снег не запускается
+  if (!snowSeason) return;             
 
   var canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999;';
@@ -96,9 +95,9 @@ Old Projects: <a href="https://web.archive.org/web/20090122053554/http://mu-play
     flakes.push({
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
-      r: 1 + Math.random() * 2,             // размер
-      s: 0.5 + Math.random() * 1.0,         // скорость падения
-      w: Math.random() * 2 - 1               // амплитуда покачивания
+      r: 1 + Math.random() * 2,             // size
+      s: 0.5 + Math.random() * 0.5,         // speed 
+      w: Math.random() * 2 - 1               // apm
     });
   }
 
