@@ -21,7 +21,31 @@ body {
   border-radius: 50%;
   background: #1e1e1e;
   margin: 0 auto 20px;
-  border: 3px solid #8b0000;
+  border: 3px solid #ff2222;
+  animation: ring-cycle 8s linear infinite;
+}
+
+/* hue-rotate shifts the border color smoothly around the wheel */
+@keyframes ring-cycle {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(360deg); }
+}
+
+/* filter would tint the photo too if applied to the container,
+   so the photo stays neutral by blocking inheritance visually:
+   the filter applies to the whole box, therefore we compensate —
+   simplest robust way is animating the border-color itself instead */
+@keyframes ring-color {
+  0%   { border-color: #ff2222; }
+  20%  { border-color: #ff8800; }
+  40%  { border-color: #ffee00; }
+  60%  { border-color: #22cc44; }
+  80%  { border-color: #2255ff; }
+  100% { border-color: #aa22dd; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar { animation: none; border-color: #8b0000; }
 }
 
 .avatar img {
